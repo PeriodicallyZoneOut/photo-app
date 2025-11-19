@@ -1,0 +1,203 @@
+/* --- 1. Cấu hình chung --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8f9fa;
+  color: #2d3436;
+  line-height: 1.6;
+}
+
+/* Container giới hạn chiều rộng nội dung */
+.container {
+  width: 100%;
+  max-width: 1280px; /* Giới hạn độ rộng tối đa trên màn hình to */
+  margin: 0 auto;
+  padding: 0 20px; /* Khoảng hở 2 bên mép màn hình điện thoại */
+}
+
+h1 {
+  text-align: center;
+  margin: 40px 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem); /* Tự động chỉnh cỡ chữ theo màn hình */
+  color: #2c3e50;
+}
+
+/* --- 2. Xử lý Grid Ảnh (RESPONSIVE TỰ ĐỘNG) --- */
+/* Mặc định cho Mobile (Màn hình nhỏ nhất) */
+.photo-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr; /* 1 cột duy nhất */
+}
+
+/* Tablet (Màn hình > 600px) */
+@media (min-width: 600px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột đều nhau */
+  }
+}
+
+/* Laptop nhỏ (Màn hình > 900px) */
+@media (min-width: 900px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 cột đều nhau */
+  }
+}
+
+/* Desktop lớn (Màn hình > 1200px) */
+@media (min-width: 1200px) {
+  .photo-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 cột đều nhau */
+  }
+}
+
+/* Desktop 24 inch lớn (Màn hình > 1500px) */
+@media (min-width: 1500px) {
+  .photo-grid {
+    grid-template-columns: repeat(5, 1fr); /* 5 cột đều nhau */
+  }
+}
+.photo-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Giữ ảnh luôn vuông vức */
+  background-color: #eee;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-info {
+  padding: 16px;
+}
+
+.author-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Cắt bớt tên nếu quá dài */
+}
+
+/* --- 3. Xử lý Trang Chi Tiết (RESPONSIVE FLEXBOX) --- */
+
+/* Mặc định (Mobile First): Xếp dọc */
+.detail-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  margin: 20px auto;
+  overflow: hidden;
+  
+  display: flex;
+  flex-direction: column; /* Mobile: Ảnh trên, chữ dưới */
+}
+
+.detail-image {
+  width: 100%;
+  height: auto;
+  max-height: 50vh; /* Mobile: Ảnh không quá cao */
+  object-fit: cover;
+  background-color: #eee;
+}
+
+.detail-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify_content: center;
+}
+
+.back-btn {
+  align-self: flex-start;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  background-color: #f1f2f6;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background-color: #dfe4ea;
+}
+
+/* --- MEDIA QUERIES (Điểm gãy) --- */
+
+/* Khi màn hình rộng hơn 768px (Tablet & Desktop) */
+@media (min-width: 768px) {
+  
+  /* Chuyển layout trang chi tiết sang nằm ngang */
+  .detail-container {
+    flex-direction: row; /* Xếp ngang */
+    max-width: 1000px;
+    margin-top: 60px;
+    min-height: 500px;
+  }
+
+  /* Ảnh chiếm 50% chiều rộng */
+  .detail-image {
+    width: 50%;
+    max-height: none; /* Bỏ giới hạn chiều cao của mobile */
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* Nội dung chữ chiếm 50% còn lại */
+  .detail-content {
+    width: 50%;
+    padding: 40px;
+  }
+
+  .detail-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* --- Loading Spinner --- */
+.loading-container {
+  text-align: center;
+  padding: 40px;
+  width: 100%;
+  grid-column: 1 / -1; /* Spinner nằm giữa grid */
+}
+.spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
